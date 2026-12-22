@@ -1,0 +1,19 @@
+# 依赖与构建产物
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+target/
+*.iml
+*.log
+
+# IDE 与本地配置
+.idea/
+.vscode/
+.env
+
+# 真实业务数据与向量索引不提交
+python-backend/data/raw/
+python-backend/data/index/

@@ -1,0 +1,43 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: port-maintenance-agent
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:port_maintenance}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  data:
+    redis:
+      url: ${REDIS_URL:redis://127.0.0.1:6379/0}
+      timeout: 2s
+      connect-timeout: 2s
+  jackson:
+    time-zone: Asia/Shanghai
+
+app:
+  env: ${APP_ENV:dev}
+  redis:
+    session-ttl-seconds: ${SESSION_TTL_SECONDS:7200}
+    draft-ttl-seconds: ${DRAFT_TTL_SECONDS:3600}
+  llm:
+    # 留空 LLM_API_KEY 时自动使用本地规则降级模式（与 Python 版行为一致）
+    base-url: ${LLM_BASE_URL:https://api.deepseek.com/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:deepseek-chat}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:30}
+    temperature: ${LLM_TEMPERATURE:0.1}
+  agent:
+    max-steps: ${AGENT_MAX_STEPS:4}
+    history-turns: ${AGENT_HISTORY_TURNS:6}
+
+logging:
+  level:
+    root: INFO
+    com.porthub.maintenance: INFO
